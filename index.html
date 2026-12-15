@@ -1,0 +1,147 @@
+---
+layout: default
+title: Vivek Shanker
+description: Principal E&I engineer with 19 years making safety-critical energy systems work as designed, now building with data, IoT and Python.
+---
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hero-status"><span class="dot" aria-hidden="true"></span> Principal E&amp;I Engineer · based in the UAE</p>
+      <h1>I make sure safety-critical systems <em>work as designed.</em> Now I'm learning to build with data.</h1>
+      <p class="lead">I'm Vivek. For 19 years I've verified electrical, instrumentation and safety
+        systems on offshore platforms, gas plants, refineries and wind farm substations. This site is where
+        I show that work and write about what I'm learning: IoT, Python, dashboards and machine learning.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ '/projects/' | relative_url }}">See my work →</a>
+        <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="{{ '/assets/img/headshot.jpg' | relative_url }}" alt="Portrait of Vivek Shanker" width="800" height="1000">
+      <div class="portrait-tag"><strong>19 years</strong>in energy &amp; safety engineering</div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="stat-value">19</div><div class="stat-label">years in E&amp;I and safety verification</div></div>
+      <div class="stat"><div class="stat-value">300+</div><div class="stat-label">offshore modules certified</div></div>
+      <div class="stat"><div class="stat-value">5</div><div class="stat-label">countries: UAE, Qatar, Oman, Norway, Singapore</div></div>
+      <div class="stat"><div class="stat-value">2</div><div class="stat-label">conference papers, including ADIPEC</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">What I do</span>
+        <h2>Engineering judgement, plus a growing toolkit</h2>
+      </div>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>Independent verification</h3>
+        <p>Acting as Independent Competent Person on new-build and brownfield energy projects. I check
+          that safety-critical elements meet their performance standards from design through to commissioning.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Electrical, instrumentation &amp; safety</h3>
+        <p>HV/LV power systems, hazardous areas, fire &amp; gas, ESD and SIL assessment to IEC 61508/61511.
+          I'm COMPEX certified for work in explosive atmospheres.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+        </div>
+        <h3>Data, IoT &amp; automation</h3>
+        <p>What I'm learning now: Python, IoT sensors, Power BI dashboards and machine learning, used to
+          turn inspection and maintenance data into clearer decisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Selected work</span>
+        <h2>A few projects I'm proud of</h2>
+      </div>
+      <a class="btn btn-ghost" href="{{ '/projects/' | relative_url }}">All projects →</a>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="card-meta">Offshore wind · North Sea</div>
+        <h3>HV substation platforms for a 700 MW wind farm</h3>
+        <p>Deputy PM and senior E&amp;I engineer for manufacturing and commissioning surveillance of two 220/66 kV offshore substation topsides.</p>
+        <ul class="tags card-foot"><li>High voltage</li><li>Commissioning</li><li>Certification</li></ul>
+      </article>
+      <article class="card">
+        <div class="card-meta">Innovation · Asset integrity</div>
+        <h3>Life extension of ageing offshore platforms</h3>
+        <p>I developed a method for judging whether ageing E&amp;I equipment is still fit for purpose, and presented it at ADIPEC.</p>
+        <ul class="tags card-foot"><li>Methodology</li><li>Risk</li><li>Published</li></ul>
+      </article>
+      <article class="card">
+        <div class="card-meta">Technical integrity · Oman</div>
+        <h3>Multi-year integrity verification framework</h3>
+        <p>Project manager and ICP for more than a dozen projects under a five-year verification framework covering oil &amp; gas assets.</p>
+        <ul class="tags card-foot"><li>Project management</li><li>ICP</li><li>Onshore</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">From the blog</span>
+        <h2>Notes on what I'm learning</h2>
+      </div>
+      <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">All posts →</a>
+    </div>
+    {% if site.posts.size > 0 %}
+    <ul class="post-list">
+      {% for post in site.posts limit:3 %}
+      <li class="post-item">
+        <a href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %b %Y' }}</time>
+          <div>
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 28 }}</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-state">First posts coming soon.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Let's talk</h2>
+        <p>About a project, a speaking invite, or something you're building with data.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ '/contact/' | relative_url }}">Get in touch →</a>
+    </div>
+  </div>
+</section>

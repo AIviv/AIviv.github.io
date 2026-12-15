@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------
+# Site settings. Edit these, then save. (Restart the local preview
+# after changing this file; GitHub rebuilds automatically.)
+# ---------------------------------------------------------------
+
+title: Vivek Shanker
+tagline: Principal E&I Engineer
+description: >-
+  Principal Electrical & Instrumentation engineer with 19 years in
+  safety-critical verification for energy projects, now building with
+  data, IoT and Python. Projects, notes and things I'm learning.
+author: Vivek Shanker
+location: United Arab Emirates
+
+# Contact details used across the site
+email: vivekshanker2024@gmail.com
+linkedin: vivek-shanker-1a602419
+
+# --- Hosting -----------------------------------------------------
+# If your GitHub repository is named <username>.github.io, leave
+# baseurl empty and set url to https://<username>.github.io
+# If it has any other name (e.g. "website"), set baseurl to "/website".
+url: ""
+baseurl: ""
+
+# --- Blog --------------------------------------------------------
+permalink: /blog/:year/:month/:title/
+timezone: Asia/Dubai
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+feed:
+  path: blog/feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .jekyll-cache

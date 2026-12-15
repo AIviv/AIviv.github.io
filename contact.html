@@ -1,0 +1,73 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+description: Get in touch with Vivek Shanker about engineering projects, speaking or data and IoT work.
+---
+{% assign em = site.email | split: '@' %}
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h1>Say hello</h1>
+    <p class="lead">Questions about a project, an invitation to speak, or just comparing notes on engineering
+      and data? I read every message.</p>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 style="font-size:1.5rem">How this form works</h2>
+      <p class="muted">There's no server here. When you press <strong>Open in my email app</strong>, your
+        email app opens a new message to me with everything you typed already filled in. Check it over and
+        hit send.</p>
+      <ul class="contact-list">
+        <li>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <div><small>Email</small><a class="js-email" data-u="{{ em[0] }}" data-d="{{ em[1] }}" href="{{ '/contact/' | relative_url }}">Enable JavaScript to show</a></div>
+        </li>
+        <li>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
+          <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/{{ site.linkedin }}/" rel="me noopener">linkedin.com/in/{{ site.linkedin }}</a></div>
+        </li>
+        <li>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><small>Based in</small>{{ site.location }} (GMT+4)</div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="form" id="contact-form" data-u="{{ em[0] }}" data-d="{{ em[1] }}" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="cf-email">Your email <span class="hint">(so I can reply)</span></label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cf-topic">What's it about?</label>
+        <select id="cf-topic" name="topic">
+          <option>General hello</option>
+          <option>Engineering or verification project</option>
+          <option>Speaking or training</option>
+          <option>Data, IoT or a blog post</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" maxlength="1500" required></textarea>
+        <span class="count" id="cf-count" aria-live="polite">0 / 1500</span>
+      </div>
+      <button class="btn btn-primary" type="submit">Open in my email app →</button>
+      <p class="form-note">Nothing is stored or sent from this page. Your email app does the sending.</p>
+      <div class="form-status" id="cf-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<script src="{{ '/assets/js/contact.js' | relative_url }}" defer></script>

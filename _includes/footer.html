@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-name">Vivek Shanker</p>
+      <p class="muted">{{ site.tagline }} · {{ site.location }}</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/{{ site.linkedin }}/" rel="me noopener">LinkedIn</a></li>
+      <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+      <li><a href="{{ '/blog/feed.xml' | relative_url }}">RSS</a></li>
+    </ul>
+  </div>
+  <div class="wrap">
+    <p class="fineprint">© {{ site.time | date: '%Y' }} Vivek Shanker. Views here are my own, not my employer's.</p>
+  </div>
+</footer>
