@@ -20,7 +20,7 @@ linkedin: vivek-shanker-1a602419
 # If your GitHub repository is named <username>.github.io, leave
 # baseurl empty and set url to https://<username>.github.io
 # If it has any other name (e.g. "website"), set baseurl to "/website".
-url: ""
+url: "https://aiviv.github.io"
 baseurl: ""
 
 # --- Blog --------------------------------------------------------
