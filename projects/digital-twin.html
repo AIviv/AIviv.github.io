@@ -1,0 +1,157 @@
+---
+layout: default
+title: Digital twin projects
+permalink: /projects/digital-twin/
+description: Digital twin projects by Vivek Shanker, including a server room cooling twin, an emergency diesel generator twin and a PLC valve trip animation.
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{{ '/projects/' | relative_url }}">Projects</a> / Digital Twin</p>
+    <span class="eyebrow">Digital Twin</span>
+    <h1>Digital twin projects</h1>
+    <p class="lead">Interactive models of real equipment that behave like the plant they represent. You can
+      fail a unit, push the load or trip the system, then watch how it responds, without touching anything
+      on site. Each one runs in an ordinary web browser.</p>
+  </div>
+</section>
+
+<!--
+  HOW TO ADD A PROJECT
+  Copy the whole <article class="project-detail"> ... </article> block below,
+  paste it underneath, and change the text.
+-->
+
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap">
+
+    <article class="project-detail" id="server-room">
+      <header>
+        <div>
+          <div class="card-meta">Data centre cooling · Interactive simulation</div>
+          <h2>Server room cooling twin</h2>
+          <p class="lead">A digital twin of a 10-rack server room and its chilled-water cooling plant: three
+            in-row cooling units (CRAHs), a 120 kW chiller and a 20 kWh buffer tank. A simplified physics model
+            produces live readings, the way a building management system would, and the screen looks like an
+            operator's SCADA console.</p>
+        </div>
+      </header>
+      <div class="detail-cols">
+        <div>
+          <h3>What it shows</h3>
+          <ul>
+            <li>A rack heat map with top, middle and bottom inlet temperatures for every rack, checked against
+              ASHRAE limits (27 °C recommended, 32 °C allowable).</li>
+            <li>Key figures: IT load, cooling demand and N+1 redundancy, hottest inlet, supply and return air,
+              chilled water, cooling power, PUE and how long the buffer tank can carry the room.</li>
+            <li>An animated plant diagram, from chiller and pump through the buffer tank and CRAH units to the server hall.</li>
+            <li>Six 60-minute trend charts, live alarms, an event log, and "twin advice" suggesting what an operator should do next.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What you can try</h3>
+          <ul>
+            <li><strong>One-click scenarios:</strong> a CRAH failure, two CRAHs failing, a chiller trip, a 46 °C heat wave,
+              a 30% load surge, or removing cold-aisle containment.</li>
+            <li><strong>Controls:</strong> sliders for IT load, supply air setpoint and outdoor temperature, per-rack load,
+              and switches for each CRAH unit, the chiller and the containment.</li>
+            <li><strong>The model:</strong> simple air and water loops, chiller capacity that drops as the outdoor
+              temperature rises, and buffer-tank ride-through. It's designed so real site data can replace the simulated inputs.</li>
+          </ul>
+          <ul class="tags">
+            <li>Digital twin</li><li>Cooling</li><li>BMS / SCADA</li><li>PUE</li><li>ASHRAE</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-detail" id="diesel-generator">
+      <header>
+        <div>
+          <div class="card-meta">Standby power · Interactive simulation</div>
+          <h2>Emergency diesel generator digital twin</h2>
+          <p class="lead">A digital twin of a 500 kVA / 400 kWe standby generator (400 V, 50 Hz, 1500 rpm, 1000 L
+            day tank) with its automatic transfer switch. Cut the mains and watch it crank, run up to speed and
+            take over the critical loads, then inject faults and see how its protection systems react.</p>
+        </div>
+      </header>
+      <div class="detail-cols">
+        <div>
+          <h3>What it shows</h3>
+          <ul>
+            <li>A live diagram of the mains supply, transfer switch, engine, alternator, radiator, day tank and start battery.</li>
+            <li>The start sequence step by step: mains lost, cranking, fired, rated voltage and frequency, on load.</li>
+            <li><strong>Start-to-load time</strong>, measured against the 10-second limit for an NFPA 110 Type 10 system.</li>
+            <li>How well it takes the load: how far frequency and voltage dip when the load is applied, and how quickly they recover.</li>
+            <li>Ten live gauges, trend charts, and an alarm and event log.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What you can try</h3>
+          <ul>
+            <li><strong>Faults:</strong> fail to start, weak battery, oil leak, radiator fan failure, fuel line leak,
+              and a governor stuck open.</li>
+            <li><strong>Scenarios:</strong> blackout drill, fan failure on load, weak battery start, overload, governor failure.</li>
+            <li><strong>Controls:</strong> Off, Manual and Auto modes, test runs, load steps, ambient temperature, E-stop and reset.</li>
+            <li><strong>The model:</strong> the engine and its speed governor, the voltage regulator, a 3-attempt cranking
+              sequence, cooling with a thermostat, fuel use, and protective shutdowns (overspeed, low oil pressure,
+              high coolant temperature, overcurrent, underfrequency) that hold until reset.</li>
+          </ul>
+          <ul class="tags">
+            <li>Digital twin</li><li>Generator</li><li>ATS</li><li>NFPA 110</li><li>Protection</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-detail" id="plc-valve-trip">
+      <header>
+        <div>
+          <div class="card-meta">Safety shutdown · Animated walkthrough</div>
+          <h2>PLC valve trip animation: field input to closed valve</h2>
+          <p class="lead">An animated control panel showing how a trip travels from a field device to a closed
+            shutdown valve. The signal runs down the field cable to the PLC input card, the CPU solves the logic
+            on its next scan, the output card switches the solenoid, valve XV-201 strokes shut, and its limit
+            switch confirms back to the panel.</p>
+        </div>
+      </header>
+      <div class="detail-cols">
+        <div>
+          <h3>What it shows</h3>
+          <ul>
+            <li>Three trip sources: a high-pressure transmitter (PT-101, 4–20 mA, tripping at 8.0 bar), a
+              high-level switch (LSH-102, 85%) and a field emergency stop (ESD-01).</li>
+            <li>A control cabinet with power supply, CPU, and digital in, analog in and digital out cards. Wires
+              light up and module LEDs switch as the signal passes through.</li>
+            <li>The six-step sequence, a ladder-logic rung with a latching trip, a live I/O status strip and an event log.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What you can try</h3>
+          <ul>
+            <li>Trigger each trip, pause, or slow the animation down to see each step clearly.</li>
+            <li>Switch between <strong>fail-safe wiring</strong> (output held on, removed to close the valve) and
+              energize-to-close wiring, to see why most shutdown systems are designed to fail safe.</li>
+            <li>Reset the trip and watch the valve reopen and the limit switch drop out.</li>
+          </ul>
+          <ul class="tags">
+            <li>PLC</li><li>Ladder logic</li><li>ESD</li><li>Fail-safe design</li><li>I/O</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Interested in digital twins for your plant?</h2>
+        <p>Happy to compare notes on modelling equipment, protection systems and live data.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ '/contact/' | relative_url }}">Get in touch →</a>
+    </div>
+  </div>
+</section>
