@@ -155,6 +155,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- Sections ---------- */
 .section { padding: 88px 0; }
+section[id] { scroll-margin-top: 72px; }
 .section-tight { padding: 56px 0; }
 .section-alt { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
