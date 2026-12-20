@@ -1,0 +1,84 @@
+---
+layout: default
+title: Arduino projects
+permalink: /projects/arduino/
+description: Arduino and ESP8266 projects by Vivek Shanker, including a Wi-Fi weather station with an OLED display and DHT22 sensor.
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{{ '/projects/' | relative_url }}">Projects</a> / Arduino</p>
+    <span class="eyebrow">Arduino</span>
+    <h1>Arduino projects</h1>
+    <p class="lead">Microcontroller builds with sensors, displays and small prototypes that turn ideas
+      into working hardware. The code for each one is on my GitHub.</p>
+  </div>
+</section>
+
+<!--
+  HOW TO ADD A PROJECT
+  Copy the whole <article class="project-detail"> ... </article> block below,
+  paste it underneath, and change the text, image and GitHub link.
+-->
+
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap">
+
+    <article class="project-detail" id="weather-station">
+      <header>
+        <div>
+          <div class="card-meta">ESP8266 · Arduino IDE · C++</div>
+          <h2>Wi-Fi weather station</h2>
+          <p class="lead">A desk weather station built on an ESP8266. It shows the time, Dubai's weather
+            and a 3-day forecast from the internet, alongside the room's own temperature and humidity
+            from a sensor, on a small OLED screen.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/AIviv/Weather-Station" rel="noopener">View code on GitHub →</a>
+      </header>
+
+      <figure class="figure">
+        <img src="{{ '/assets/img/projects/weather-station-wiring.svg' | relative_url }}" alt="Diagram: an ESP8266 board wired to an SSD1306 OLED display on pins D1 and D2, and to a DHT22 temperature and humidity sensor on pin D3. The board fetches data from OpenWeatherMap and an internet time server." loading="lazy">
+        <figcaption>How it fits together: one Wi-Fi board, one display, one sensor.</figcaption>
+      </figure>
+
+      <div class="detail-cols">
+        <div>
+          <h3>What it does</h3>
+          <ul>
+            <li>Connects to Wi-Fi and sets its clock from an internet time server (NTP), on UAE time (UTC+4).</li>
+            <li>Downloads the current weather and a forecast for Dubai from the OpenWeatherMap API every 10 minutes.</li>
+            <li>Reads room temperature and humidity from a DHT22 sensor.</li>
+            <li>Slides through five screens: date and time, current weather, 3-day forecast, room temperature, and humidity.</li>
+            <li>Keeps a status bar along the bottom with the time and outdoor temperature.</li>
+            <li>Starts up with a custom logo and a short loading sequence.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>How it's built</h3>
+          <ul>
+            <li><strong>Board:</strong> ESP8266 (NodeMCU-style pins).</li>
+            <li><strong>Display:</strong> SSD1306 128×64 OLED on I²C (address <code>0x3C</code>): SCL to D1, SDA to D2.</li>
+            <li><strong>Sensor:</strong> DHT22 with its data line on D3.</li>
+            <li><strong>Software:</strong> Arduino IDE in C++, with the ThingPulse OLED and weather station libraries and the DHT sensor library.</li>
+          </ul>
+          <ul class="tags">
+            <li>ESP8266</li><li>OLED</li><li>DHT22</li><li>REST API</li><li>NTP</li><li>C++</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Building something similar?</h2>
+        <p>Happy to compare notes on microcontrollers, sensors and displays.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ '/contact/' | relative_url }}">Get in touch →</a>
+    </div>
+  </div>
+</section>

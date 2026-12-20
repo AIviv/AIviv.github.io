@@ -1,0 +1,94 @@
+---
+layout: default
+title: IoT projects
+permalink: /projects/iot/
+description: IoT projects by Vivek Shanker, including an interactive Node-RED dashboard simulating a High Integrity Pressure Protection System (HIPPS).
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{{ '/projects/' | relative_url }}">Projects</a> / IoT</p>
+    <span class="eyebrow">IoT</span>
+    <h1>IoT projects</h1>
+    <p class="lead">Connecting field equipment to software, and turning signals into dashboards, alarms
+      and clearer decisions. The code for each one is on my GitHub.</p>
+  </div>
+</section>
+
+<!--
+  HOW TO ADD A PROJECT
+  Copy the whole <article class="project-detail"> ... </article> block below,
+  paste it underneath, and change the text, images and GitHub link.
+-->
+
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap">
+
+    <article class="project-detail" id="hipps">
+      <header>
+        <div>
+          <div class="card-meta">Node-RED · Dashboard · Safety systems</div>
+          <h2>HIPPS logic simulator</h2>
+          <p class="lead">An interactive dashboard that shows how a High Integrity Pressure Protection System
+            (HIPPS) responds to high pressure. A HIPPS is the instrumented safety system that shuts in a
+            pipeline before pressure can rise beyond what downstream equipment can safely handle. Seeing a
+            trip move through the loop makes it much easier to explain than a static drawing.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/AIviv/HIPPS" rel="noopener">View code on GitHub →</a>
+      </header>
+
+      <div class="figure-row">
+        <figure class="figure">
+          <img src="{{ '/assets/img/projects/hipps.jpg' | relative_url }}" alt="HIPPS diagram in its normal state: three pressure transmitters PT1 to PT3 connected to a logic solver, which drives solenoid valves on two fail-closed block valves." loading="lazy" width="1336" height="762">
+          <figcaption>Normal state</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="{{ '/assets/img/projects/hipps-trip.jpg' | relative_url }}" alt="The same HIPPS diagram after a simulated trip: PT1, PT2, the logic solver, the solenoid valve and the first block valve are highlighted in red." loading="lazy" width="1336" height="762">
+          <figcaption>Simulated trip: the shutdown passes through the loop, shown in red</figcaption>
+        </figure>
+      </div>
+
+      <div class="detail-cols">
+        <div>
+          <h3>What it shows</h3>
+          <ul>
+            <li>A simplified HIPPS loop: three pressure transmitters (PT1–PT3) feed a logic solver, which
+              acts through solenoid valves on two fail-closed (FC) block valves powered by instrument air.</li>
+            <li><strong>Single-transmitter alarm:</strong> only PT1 changes state and nothing downstream reacts.
+              This mirrors the voting logic typical of HIPPS, where more than one transmitter must agree
+              before the line is shut in.</li>
+            <li><strong>Full trip:</strong> two transmitters, the logic solver, the solenoid valve and the block
+              valve turn red as the shutdown passes through the loop.</li>
+            <li><strong>Reset:</strong> returns every element to normal.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>How it's built</h3>
+          <ul>
+            <li><strong>Platform:</strong> Node-RED with its dashboard, using an interactive SVG drawing of the loop.</li>
+            <li><strong>Logic:</strong> buttons in the flow send commands that recolour each element on the drawing.
+              Every element is also clickable and reports its tag back to the flow.</li>
+            <li><strong>Try it:</strong> import <code>HIPPS.json</code> into Node-RED (Menu, then Import) with
+              <code>node-red-dashboard</code> and <code>node-red-contrib-ui-svg</code> installed.</li>
+          </ul>
+          <ul class="tags">
+            <li>Node-RED</li><li>HIPPS</li><li>SIS</li><li>Dashboard</li><li>SVG</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Working on connected safety systems?</h2>
+        <p>Happy to compare notes on IoT, Node-RED and safety instrumented systems.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ '/contact/' | relative_url }}">Get in touch →</a>
+    </div>
+  </div>
+</section>
