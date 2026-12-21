@@ -4,85 +4,111 @@ title: Vivek Shanker
 description: Principal E&I engineer with 19 years making safety-critical energy systems work as designed, now building projects with digital twins, Arduino, IoT and PLC programming.
 ---
 
-<section class="hero">
-  <div class="wrap hero-grid">
+<section class="home-hero">
+  <div class="wrap home-hero-grid">
     <div>
-      <p class="hero-status"><span class="dot" aria-hidden="true"></span> Principal E&amp;I Engineer · based in the UAE</p>
+      <p class="kicker">Principal E&amp;I Engineer · UAE</p>
       <h1>I make sure safety-critical systems <em>work as designed.</em> Now I'm building smart ones of my own.</h1>
-      <p class="lead">I'm Vivek. For 19 years I've verified electrical, instrumentation and safety
-        systems on offshore platforms, gas plants, refineries and wind farm substations. This site is where
-        I show that work and share my projects in digital twins, Arduino, IoT and PLC programming.</p>
+      <p class="lead">19 years verifying electrical, instrumentation and safety systems. Here are the
+        digital twins, Arduino, IoT and PLC projects I'm building.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ '/projects/' | relative_url }}">See my work →</a>
-        <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+        <a class="btn btn-primary" href="#projects">Explore projects ↓</a>
+        <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">About me</a>
       </div>
     </div>
-    <div class="portrait">
+    <div class="portrait-sm">
       <img src="{{ '/assets/img/headshot.jpg' | relative_url }}" alt="Portrait of Vivek Shanker" width="800" height="1000">
-      <div class="portrait-tag"><strong>19 years</strong>in energy &amp; safety engineering</div>
     </div>
   </div>
 </section>
 
-<section class="section-tight">
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat"><div class="stat-value">19</div><div class="stat-label">years in E&amp;I and safety verification</div></div>
-      <div class="stat"><div class="stat-value">5</div><div class="stat-label">countries: UAE, Qatar, Oman, Norway, Singapore</div></div>
-      <div class="stat"><div class="stat-value">2</div><div class="stat-label">conference papers, including ADIPEC</div></div>
-    </div>
-  </div>
-</section>
+<!--
+  HOW TO ADD A PROJECT TO THE HOME PAGE
+  Copy one <article class="pcard"> block in the grid below and change the text, image and link.
+  data-cat lists the filter buttons it belongs to: twin, arduino, iot, plc (space-separated).
+  Then update the number in the matching filter button.
+-->
 
-<section class="section-tight">
+<section class="section-tight home-projects" id="projects">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">What I'm building</span>
-        <h2>Four areas I'm exploring</h2>
-        <p>Hands-on projects where my engineering background meets automation and data.
-          Write-ups will appear on the <a href="{{ '/projects/#building' | relative_url }}">projects page</a> and the
-          <a href="{{ '/blog/' | relative_url }}">blog</a>.</p>
+    <div class="projects-head">
+      <h2>Projects</h2>
+      <div class="filter-chips" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All <small>5</small></button>
+        <button type="button" data-filter="twin" aria-pressed="false">Digital Twin <small>3</small></button>
+        <button type="button" data-filter="arduino" aria-pressed="false">Arduino <small>1</small></button>
+        <button type="button" data-filter="iot" aria-pressed="false">IoT <small>1</small></button>
+        <button type="button" data-filter="plc" aria-pressed="false">PLC <small>1</small></button>
       </div>
     </div>
-    <div class="grid grid-4">
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="12" rx="2"/><rect x="9" y="9" width="12" height="12" rx="2" stroke-dasharray="3 2"/></svg>
+
+    <article class="pfeat" data-cat="twin">
+      <a class="pfeat-img" href="{{ '/projects/digital-twin/#server-room' | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ '/assets/img/projects/twin-server-room.jpg' | relative_url }}" alt="" width="1440" height="1180">
+      </a>
+      <div class="pfeat-body">
+        <span class="pcat">Featured · Digital Twin</span>
+        <h3><a href="{{ '/projects/digital-twin/#server-room' | relative_url }}">Server room cooling twin</a></h3>
+        <p>A live model of a 10-rack server room and its chilled-water plant. Fail a cooling unit, trip the
+          chiller or add a heat wave, and watch temperatures, PUE and alarms respond.</p>
+        <ul class="tags"><li>Cooling</li><li>BMS / SCADA</li><li>PUE</li><li>ASHRAE</li></ul>
+        <span class="live-badge">Interactive simulation</span>
+        <a class="card-link pmore" href="{{ '/projects/digital-twin/#server-room' | relative_url }}">View project →</a>
+      </div>
+    </article>
+
+    <div class="pgrid">
+      <article class="pcard" data-cat="twin">
+        <a class="pcard-img" href="{{ '/projects/digital-twin/#diesel-generator' | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ '/assets/img/projects/twin-generator.jpg' | relative_url }}" alt="" loading="lazy" width="1240" height="1150">
+        </a>
+        <div class="pcard-body">
+          <span class="pcat">Digital Twin</span>
+          <h3><a href="{{ '/projects/digital-twin/#diesel-generator' | relative_url }}">Diesel generator twin</a></h3>
+          <p>500 kVA standby genset with transfer switch, faults and start-to-load timing.</p>
         </div>
-        <h3>Digital Twin</h3>
-        <p>Virtual models of real equipment, fed with live data to monitor condition and test
-          "what if" before it happens on site.</p>
-        <p class="card-foot"><a class="card-link" href="{{ '/projects/digital-twin/' | relative_url }}">See the digital twin projects →</a></p>
       </article>
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+      <article class="pcard" data-cat="twin plc">
+        <a class="pcard-img" href="{{ '/projects/digital-twin/#plc-valve-trip' | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ '/assets/img/projects/twin-plc-trip.jpg' | relative_url }}" alt="" loading="lazy" width="1240" height="900">
+        </a>
+        <div class="pcard-body">
+          <span class="pcat">Digital Twin · PLC</span>
+          <h3><a href="{{ '/projects/digital-twin/#plc-valve-trip' | relative_url }}">PLC valve trip</a></h3>
+          <p>From field input to closed valve, step by step, with fail-safe wiring.</p>
         </div>
-        <h3>Arduino</h3>
-        <p>Microcontroller builds with sensors, actuators and small prototypes that turn ideas into
-          working hardware.</p>
-        <p class="card-foot"><a class="card-link" href="{{ '/projects/arduino/' | relative_url }}">See the weather station project →</a></p>
       </article>
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M1.5 9a15 15 0 0 1 21 0"/><circle cx="12" cy="19.5" r="1"/></svg>
+      <article class="pcard" data-cat="iot">
+        <a class="pcard-img" href="{{ '/projects/iot/#hipps' | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ '/assets/img/projects/hipps.jpg' | relative_url }}" alt="" loading="lazy">
+        </a>
+        <div class="pcard-body">
+          <span class="pcat">IoT</span>
+          <h3><a href="{{ '/projects/iot/#hipps' | relative_url }}">HIPPS simulator</a></h3>
+          <p>High-integrity pressure protection logic in Node-RED, with a clickable dashboard.</p>
         </div>
-        <h3>IoT</h3>
-        <p>Connecting sensors to the cloud, collecting field data and turning it into dashboards
-          and alerts.</p>
-        <p class="card-foot"><a class="card-link" href="{{ '/projects/iot/' | relative_url }}">See the HIPPS simulator project →</a></p>
       </article>
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18M20 3v18"/><path d="M4 8h5M15 8h5M4 16h16"/><path d="M10 6v4M14 6v4"/></svg>
+      <article class="pcard" data-cat="arduino">
+        <a class="pcard-img pcard-img-light" href="{{ '/projects/arduino/#weather-station' | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ '/assets/img/projects/weather-station-wiring.svg' | relative_url }}" alt="" loading="lazy">
+        </a>
+        <div class="pcard-body">
+          <span class="pcat">Arduino</span>
+          <h3><a href="{{ '/projects/arduino/#weather-station' | relative_url }}">Wi-Fi weather station</a></h3>
+          <p>ESP8266, OLED and DHT22: live Dubai weather and room climate on a small screen.</p>
         </div>
-        <h3>PLC Programming</h3>
-        <p>Ladder logic and control sequences, the same building blocks behind the shutdown and
-          safety systems I verify.</p>
-        <ul class="tags card-foot"><li>Projects coming soon</li></ul>
       </article>
     </div>
+
+    <p class="projects-all"><a class="card-link" href="{{ '/projects/' | relative_url }}">See all projects and past work →</a></p>
+  </div>
+</section>
+
+<section class="stats-strip" aria-label="At a glance">
+  <div class="wrap stats-strip-grid">
+    <div><strong>19 years</strong><span>in E&amp;I and safety verification</span></div>
+    <div><strong>5 countries</strong><span>UAE, Qatar, Oman, Norway, Singapore</span></div>
+    <div><strong>2 papers</strong><span>including ADIPEC</span></div>
   </div>
 </section>
 
@@ -97,3 +123,5 @@ description: Principal E&I engineer with 19 years making safety-critical energy 
     </div>
   </div>
 </section>
+
+<script src="{{ '/assets/js/filter.js' | relative_url }}" defer></script>
