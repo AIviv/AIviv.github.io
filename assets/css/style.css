@@ -363,7 +363,7 @@ section[id] { scroll-margin-top: 72px; }
 .live-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
 .pmore { margin-top: auto; padding-top: 8px; }
 
-.pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 18px; }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
 .pcard {
   display: flex; flex-direction: column; overflow: hidden;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);

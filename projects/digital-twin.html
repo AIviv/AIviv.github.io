@@ -2,7 +2,7 @@
 layout: default
 title: Digital twin projects
 permalink: /projects/digital-twin/
-description: Digital twin projects by Vivek Shanker, including a server room cooling twin, an emergency diesel generator twin and a PLC valve trip animation.
+description: Digital twin projects by Vivek Shanker, including a server room cooling twin, an emergency diesel generator twin, a PLC valve trip animation and BESS safety logic with automated cause and effect testing.
 ---
 
 <section class="page-hero">
@@ -151,6 +151,56 @@ description: Digital twin projects by Vivek Shanker, including a server room coo
           </ul>
           <ul class="tags">
             <li>PLC</li><li>Ladder logic</li><li>ESD</li><li>Fail-safe design</li><li>I/O</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-detail" id="bess-safety">
+      <header>
+        <div>
+          <div class="card-meta">Battery storage safety · PLC test bench</div>
+          <h2>BESS safety logic and automated cause &amp; effect testing</h2>
+          <p class="lead">Safety logic for a battery energy storage (BESS) container, written in CODESYS, with
+            a test bench that proves it matches its cause and effect matrix. Twenty test cases run automatically
+            against the real PLC logic in simulation, and a web dashboard shows the container, the trips and the
+            results live.</p>
+        </div>
+      </header>
+
+      <figure class="figure">
+        <img src="{{ '/assets/img/projects/twin-bess.jpg' | relative_url }}" alt="BESS safety HMI dashboard: a container overview with gas, smoke and heat detectors, four battery racks, exhaust fan, suppression agent, PCS and E-stop; a panel of logic outputs; simulation sliders and switches; and an automated test campaign showing 20 of 20 tests passed." loading="lazy">
+        <figcaption>The dashboard after an automated test campaign: all 20 cause and effect tests passed.</figcaption>
+      </figure>
+      <div class="detail-cols">
+        <div>
+          <h3>What it protects against</h3>
+          <ul>
+            <li><strong>Flammable gas:</strong> one of three detectors at 10 %LEL gives an alarm and starts the
+              exhaust fan; two of three at 25 %LEL open the DC contactors and trip the PCS.</li>
+            <li><strong>Battery overheating:</strong> a PCS trip at 60 °C cell temperature; full isolation and
+              ventilation at 80 °C or on a thermal runaway alarm from the battery management system.</li>
+            <li><strong>Fire:</strong> one detector raises an alarm and stops the HVAC; a confirmed fire isolates
+              the battery and releases suppression after 30 seconds, unless the lock-off switch is on.</li>
+            <li><strong>E-stop and reset:</strong> trips stay latched, and reset works only when every cause is healthy.</li>
+          </ul>
+          <p class="muted">Setpoints are examples; a real project takes them from its HAZOP and C&amp;E matrix.</p>
+        </div>
+        <div>
+          <h3>How it's built</h3>
+          <ul>
+            <li><strong>Fail-safe logic:</strong> 2oo3 gas voting in which a faulty detector counts as a trip vote,
+              de-energise-to-trip outputs, and a normally closed E-stop loop where a broken wire acts as a press.</li>
+            <li><strong>Simulation that can't move the plant:</strong> the logic reads either field I/O or simulated
+              inputs, and in simulation every field output is held de-energised.</li>
+            <li><strong>Automated C&amp;E testing in the PLC:</strong> for each case the runner resets to healthy,
+              applies the causes, then checks every effect (an unexpected extra trip fails too), the response time,
+              and the latch and reset behaviour.</li>
+            <li><strong>Web dashboard:</strong> a Python bridge reads the PLC over OPC UA and serves a live
+              browser view with simulation controls and CSV export of results.</li>
+          </ul>
+          <ul class="tags">
+            <li>CODESYS</li><li>Structured Text</li><li>BESS</li><li>Cause &amp; effect</li><li>OPC UA</li><li>Testing</li>
           </ul>
         </div>
       </div>
