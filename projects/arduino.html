@@ -2,7 +2,7 @@
 layout: default
 title: Arduino projects
 permalink: /projects/arduino/
-description: Arduino and ESP8266 projects by Vivek Shanker, including a Wi-Fi weather station with an OLED display and DHT22 sensor.
+description: Arduino, ESP32 and ESP8266 projects by Vivek Shanker, including touchscreen games, a tank level control panel and a Wi-Fi weather station.
 ---
 
 <section class="page-hero">
@@ -11,7 +11,7 @@ description: Arduino and ESP8266 projects by Vivek Shanker, including a Wi-Fi we
     <span class="eyebrow">Arduino</span>
     <h1>Arduino projects</h1>
     <p class="lead">Microcontroller builds with sensors, displays and small prototypes that turn ideas
-      into working hardware. The code for each one is on my GitHub.</p>
+      into working hardware.</p>
   </div>
 </section>
 
@@ -23,6 +23,56 @@ description: Arduino and ESP8266 projects by Vivek Shanker, including a Wi-Fi we
 
 <section class="section-tight" style="padding-top:0">
   <div class="wrap">
+
+    <article class="project-detail" id="touchscreen-games">
+      <header>
+        <div>
+          <div class="card-meta">ESP32 · Touchscreen · C++</div>
+          <h2>ESP32 touchscreen games and tank HMI</h2>
+          <p class="lead">Four small games and an industrial-style control panel, running on two low-cost
+            ESP32 boards with built-in 2.2" and 2.8" colour touchscreens.</p>
+        </div>
+      </header>
+
+      <div class="figure-row">
+        <figure class="figure">
+          <img src="{{ '/assets/img/projects/esp32-rocket-run.png' | relative_url }}" alt="Pip's Rocket Run: a small robot jumping between floating platforms to collect green shards, with a ringed planet and mountains behind." width="640" height="480" loading="lazy">
+          <figcaption>Pip's Rocket Run, level 2.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="{{ '/assets/img/projects/esp32-tank-hmi.png' | relative_url }}" alt="Tank HMI: a running pump filling tank T-101 through an open valve, level at 40%, with flow readings and touch buttons for mode, pump, valves and trend." width="640" height="480" loading="lazy">
+          <figcaption>Tank HMI in automatic mode, filling.</figcaption>
+        </figure>
+      </div>
+
+      <div class="detail-cols">
+        <div>
+          <h3>The games</h3>
+          <ul>
+            <li><strong>Touch Pong:</strong> the classic bat-and-ball game with touch control. First to 7 wins.</li>
+            <li><strong>Maze Muncher:</strong> a maze chase steered by swiping, with 151 dots to eat, four ghosts to avoid and a saved best score.</li>
+            <li><strong>Pip's Rocket Run:</strong> a one-finger platformer with three levels. Tap to jump, hold to jump higher, and tap again in mid-air for a second jump.</li>
+            <li><strong>Wheel of Fortune:</strong> a spinning wheel that picks one of five options at random. The result is saved, so it survives a power cut.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>The tank HMI</h3>
+          <ul>
+            <li>Simulates a pump filling a tank, with automatic and manual modes.</li>
+            <li>In automatic, starts filling at 20% and stops at 80%, opening the inlet valve before the pump starts.</li>
+            <li>Includes level alarms, a high-level interlock at 95%, a pump trip with reset, and a live trend.</li>
+          </ul>
+          <h3>How it's built</h3>
+          <ul>
+            <li><strong>Boards:</strong> ESP32-2432S022 (capacitive touch) and ESP32-2432S028 (resistive touch).</li>
+            <li><strong>Software:</strong> Arduino IDE in C++ with the LovyanGFX graphics library. Each frame is drawn in memory first, so the screen doesn't flicker.</li>
+          </ul>
+          <ul class="tags">
+            <li>ESP32</li><li>Touchscreen</li><li>LovyanGFX</li><li>HMI</li><li>Games</li><li>C++</li>
+          </ul>
+        </div>
+      </div>
+    </article>
 
     <article class="project-detail" id="weather-station">
       <header>
